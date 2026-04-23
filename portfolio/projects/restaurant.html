@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Salt — Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0e0b07;--surface:#141008;--card:#1a1408;
+  --border:rgba(201,160,60,0.15);
+  --gold:#c9a03c;--gold2:#e8c870;--cream:#f0e8d0;
+  --text:#f0e8d0;--muted:#8a7a5a;
+  --font:'Cormorant Garamond',serif;--sans:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:80px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s}
+nav.scrolled{background:rgba(14,11,7,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font);font-size:1.5rem;font-weight:600;letter-spacing:0.05em;color:var(--cream)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:rgba(240,232,208,0.6);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-reserve{padding:10px 24px;border:1px solid var(--gold);color:var(--gold);background:transparent;font-family:var(--sans);font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:2px}
+.nav-reserve:hover{background:var(--gold);color:var(--bg)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:0 24px}
+.hero-bg-layers{position:absolute;inset:0;z-index:0}
+.layer1{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,160,60,0.12) 0%,transparent 60%)}
+.layer2{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--bg) 100%)}
+.hero-grain{position:absolute;inset:0;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-tag::before,.hero-tag::after{content:'';display:block;width:40px;height:1px;background:var(--gold);opacity:0.5}
+.hero-title{font-family:var(--font);font-size:clamp(3.5rem,10vw,8rem);font-weight:300;letter-spacing:0.04em;line-height:0.95;margin-bottom:16px;color:var(--cream)}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:var(--font);font-size:clamp(1.2rem,3vw,1.8rem);font-style:italic;font-weight:300;color:var(--muted);margin-bottom:48px;letter-spacing:0.05em}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-gold{padding:14px 36px;background:var(--gold);color:var(--bg);font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline-gold{padding:14px 36px;background:transparent;border:1px solid rgba(201,160,60,0.4);color:var(--gold);font-size:0.8rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-outline-gold:hover{border-color:var(--gold);background:rgba(201,160,60,0.05)}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;justify-content:center;gap:20px;padding:24px;color:var(--gold);opacity:0.5}
+.divider::before,.divider::after{content:'';display:block;height:1px;background:var(--gold);flex:1;opacity:0.3}
+
+/* ABOUT */
+#story{padding:120px 60px;max-width:1200px;margin:0 auto}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-visual{position:relative}
+.story-main-box{aspect-ratio:3/4;background:linear-gradient(135deg,#2a1e08,#1a1208);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:6rem;font-style:italic;color:rgba(201,160,60,0.1);border:1px solid var(--border)}
+.story-float-box{position:absolute;bottom:-32px;right:-32px;width:55%;aspect-ratio:1;background:linear-gradient(135deg,#3a2808,#221808);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:4rem;font-style:italic;color:rgba(201,160,60,0.08);border:1px solid var(--border)}
+.story-badge{position:absolute;top:24px;left:-24px;background:var(--gold);color:var(--bg);padding:20px 18px;text-align:center;border-radius:2px}
+.story-badge-num{font-family:var(--font);font-size:2rem;font-weight:600;line-height:1;display:block}
+.story-badge-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-top:2px}
+.story-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-family:var(--sans)}
+.story-title{font-family:var(--font);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;letter-spacing:0.02em;line-height:1.1;margin-bottom:28px;color:var(--cream)}
+.story-title em{font-style:italic;color:var(--gold)}
+.story-text{font-size:0.88rem;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:32px}
+.story-details{display:flex;gap:32px}
+.story-detail-item{text-align:center}
+.story-detail-num{font-family:var(--font);font-size:2rem;font-weight:600;color:var(--gold);line-height:1}
+.story-detail-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* MENU */
+#menu{background:var(--surface);padding:120px 60px;border-top:1px solid var(--border)}
+.menu-header{text-align:center;margin-bottom:64px}
+.menu-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.menu-title{font-family:var(--font);font-size:clamp(2.5rem,5vw,4rem);font-weight:400;letter-spacing:0.04em;color:var(--cream)}
+.menu-title em{font-style:italic}
+.menu-tabs{display:flex;justify-content:center;gap:0;border:1px solid var(--border);display:inline-flex;border-radius:2px;margin-bottom:60px}
+.menu-tab{padding:12px 32px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all 0.3s;border-right:1px solid var(--border);background:transparent}
+.menu-tab:last-child{border-right:none}
+.menu-tab.active{background:var(--gold);color:var(--bg);font-weight:600}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1200px;margin:0 auto}
+.menu-card{background:var(--card);padding:36px 32px;border:1px solid var(--border);transition:all 0.3s;position:relative}
+.menu-card:hover{border-color:rgba(201,160,60,0.35);background:#1e1810}
+.menu-card-tag{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;opacity:0.7}
+.menu-card-name{font-family:var(--font);font-size:1.4rem;font-weight:400;letter-spacing:0.02em;margin-bottom:12px;color:var(--cream);line-height:1.2}
+.menu-card-desc{font-size:0.8rem;color:var(--muted);line-height:1.7;margin-bottom:24px;font-weight:300}
+.menu-card-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-price{font-family:var(--font);font-size:1.4rem;font-weight:600;color:var(--gold)}
+.menu-badge{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border:1px solid;border-radius:2px}
+.badge-sig{border-color:rgba(201,160,60,0.4);color:var(--gold)}
+.badge-new{border-color:rgba(240,100,50,0.4);color:#f06432}
+.badge-veg{border-color:rgba(100,200,80,0.4);color:#64c850}
+
+/* RESERVATION */
+#reservation{padding:120px 60px;background:var(--bg)}
+.res-inner{max-width:800px;margin:0 auto;text-align:center}
+.res-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.res-title{font-family:var(--font);font-size:clamp(2.5rem,5vw,4rem);font-weight:400;letter-spacing:0.04em;color:var(--cream);margin-bottom:48px}
+.res-title em{font-style:italic;color:var(--gold)}
+.res-form{display:flex;flex-direction:column;gap:16px;text-align:left}
+.res-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.res-input{background:rgba(201,160,60,0.04);border:1px solid rgba(201,160,60,0.2);border-radius:2px;padding:16px 20px;color:var(--cream);font-family:var(--sans);font-size:0.85rem;font-weight:300;outline:none;transition:all 0.3s;width:100%}
+.res-input::placeholder{color:rgba(240,232,208,0.25)}
+.res-input:focus{border-color:var(--gold);background:rgba(201,160,60,0.07)}
+.res-select{appearance:none;background:rgba(201,160,60,0.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9a03c' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.res-submit{padding:18px;background:var(--gold);color:var(--bg);border:none;border-radius:2px;font-family:var(--sans);font-size:0.85rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;margin-top:8px}
+.res-submit:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* HOURS */
+#info{padding:80px 60px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1200px;margin:0 auto}
+.info-box{padding:48px 40px;background:var(--surface);border:1px solid var(--border);text-align:center}
+.info-icon{font-size:2rem;margin-bottom:16px}
+.info-title{font-family:var(--font);font-size:1.3rem;font-weight:400;letter-spacing:0.04em;color:var(--cream);margin-bottom:16px}
+.info-text{font-size:0.82rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:60px;text-align:center}
+.footer-logo{font-family:var(--font);font-size:2rem;font-weight:400;letter-spacing:0.1em;color:var(--cream);margin-bottom:8px}
+.footer-logo em{font-style:italic;color:var(--gold)}
+.footer-sub{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:32px}
+.footer-links{display:flex;justify-content:center;gap:32px;margin-bottom:40px;list-style:none}
+.footer-links a{font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.2)}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(.25,.8,.25,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav{padding:0 24px}
+  #story,#menu,#reservation{padding:80px 24px}
+  #info{padding:40px 24px}
+  footer{padding:40px 24px}
+  .story-grid,.res-row,.menu-grid,.info-box-grid{grid-template-columns:1fr}
+  #info{grid-template-columns:1fr}
+  .story-float-box{display:none}
+  .story-badge{left:auto;right:-12px;top:auto;bottom:24px}
+  .nav-links,.nav-reserve{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Ember <span>&</span> Salt</div>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+    <li><a href="#info">Visit</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-layers">
+    <div class="layer1"></div>
+    <div class="layer2"></div>
+    <div class="hero-grain"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Fine Dining · Cairo</div>
+    <h1 class="hero-title">Ember<br><em>&</em> Salt</h1>
+    <p class="hero-sub">Where fire meets flavour</p>
+    <div class="hero-ctas">
+      <a href="#reservation" class="btn-gold">Reserve a Table</a>
+      <a href="#menu" class="btn-outline-gold">View Menu</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-grid">
+    <div class="story-visual fade-up">
+      <div class="story-main-box">E</div>
+      <div class="story-float-box">&</div>
+      <div class="story-badge"><span class="story-badge-num">★★★</span><span class="story-badge-label">Awarded</span></div>
+    </div>
+    <div class="fade-up">
+      <div class="story-tag">Our Story</div>
+      <h2 class="story-title">Born from passion<br>for <em>honest fire</em></h2>
+      <p class="story-text">Ember & Salt was born from a simple belief — that the best food is built on fire, time, and respect for the ingredient. Our chefs source locally, cook slowly, and serve with intention. Every dish tells a story of land, season, and craft.</p>
+      <div class="story-details">
+        <div class="story-detail-item"><div class="story-detail-num">2018</div><div class="story-detail-label">Established</div></div>
+        <div class="story-detail-item"><div class="story-detail-num">40+</div><div class="story-detail-label">Dishes</div></div>
+        <div class="story-detail-item"><div class="story-detail-num">3</div><div class="story-detail-label">Awards</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header fade-up">
+    <div class="menu-tag">Curated Selection</div>
+    <h2 class="menu-title">Our <em>Menu</em></h2>
+    <br><br>
+    <div class="menu-tabs">
+      <div class="menu-tab active" onclick="setTab(this)">Starters</div>
+      <div class="menu-tab" onclick="setTab(this)">Mains</div>
+      <div class="menu-tab" onclick="setTab(this)">Desserts</div>
+      <div class="menu-tab" onclick="setTab(this)">Drinks</div>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="res-inner">
+    <div class="res-tag fade-up">Book Your Evening</div>
+    <h2 class="res-title fade-up">Make a <em>Reservation</em></h2>
+    <form class="res-form fade-up" onsubmit="handleReservation(event)">
+      <div class="res-row">
+        <input class="res-input" type="text" placeholder="Full Name" required>
+        <input class="res-input" type="email" placeholder="Email Address" required>
+      </div>
+      <div class="res-row">
+        <input class="res-input" type="date" required>
+        <input class="res-input" type="time" value="19:00" required>
+      </div>
+      <div class="res-row">
+        <select class="res-input res-select" required>
+          <option value="" disabled selected>Number of Guests</option>
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5–6 Guests</option>
+          <option>7+ Guests (Private)</option>
+        </select>
+        <input class="res-input" type="text" placeholder="Special Requests (optional)">
+      </div>
+      <button class="res-submit" type="submit">Confirm Reservation</button>
+    </form>
+  </div>
+</section>
+
+<!-- INFO -->
+<div id="info">
+  <div class="info-box fade-up">
+    <div class="info-icon">🕐</div>
+    <div class="info-title">Opening Hours</div>
+    <div class="info-text">Tuesday – Sunday<br>12:00 PM – 3:00 PM (Lunch)<br>7:00 PM – 11:30 PM (Dinner)<br><br><em>Closed Mondays</em></div>
+  </div>
+  <div class="info-box fade-up">
+    <div class="info-icon">📍</div>
+    <div class="info-title">Location</div>
+    <div class="info-text">14 Al-Tahrir Square<br>Garden City, Cairo<br>Egypt<br><br>Valet parking available</div>
+  </div>
+  <div class="info-box fade-up">
+    <div class="info-icon">📞</div>
+    <div class="info-title">Contact</div>
+    <div class="info-text">+20 2 2795 4400<br>hello@embersalt.eg<br><br>For private events & buyouts<br>events@embersalt.eg</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><em>Ember</em> & Salt</div>
+  <div class="footer-sub">Fine Dining · Cairo, Egypt</div>
+  <ul class="footer-links">
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">Reserve</a></li>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Press</a></li>
+    <li><a href="#">Careers</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Ember & Salt. All rights reserved.</div>
+</footer>
+
+<script>
+const menuData = {
+  Starters:[
+    {name:'Charred Bone Marrow',desc:'Roasted bone marrow, herb salsa verde, grilled sourdough',price:'EGP 240',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Burrata & Heirloom',desc:'Fresh burrata, heirloom tomatoes, aged balsamic, basil oil',price:'EGP 195',badge:'Vegetarian',badgeClass:'badge-veg'},
+    {name:'Smoked Salmon Tartare',desc:'Cold-smoked salmon, cucumber, capers, lemon crème fraîche',price:'EGP 280',badge:'New',badgeClass:'badge-new'},
+    {name:'Seared Scallops',desc:'Pan-seared scallops, cauliflower purée, black truffle butter',price:'EGP 320',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Mushroom Consommé',desc:'Wild mushroom broth, truffle oil, crispy shallots',price:'EGP 165',badge:'Vegetarian',badgeClass:'badge-veg'},
+    {name:'Duck Liver Parfait',desc:'Smooth duck liver, fig chutney, brioche toast',price:'EGP 260',badge:'',badgeClass:''},
+  ],
+  Mains:[
+    {name:'Dry-Aged Ribeye',desc:'400g dry-aged Australian ribeye, ember butter, bone marrow jus',price:'EGP 680',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Sea Bass en Papillote',desc:'Whole sea bass, fennel, capers, white wine, cherry tomatoes',price:'EGP 490',badge:'New',badgeClass:'badge-new'},
+    {name:'Lamb Shoulder',desc:'12-hour slow-roasted lamb, pomegranate glaze, tabbouleh',price:'EGP 540',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Truffle Risotto',desc:'Arborio rice, black truffle, parmesan, porcini cream',price:'EGP 380',badge:'Vegetarian',badgeClass:'badge-veg'},
+    {name:'Duck Confit',desc:'Confit duck leg, lentil ragù, orange gremolata',price:'EGP 460',badge:'',badgeClass:''},
+    {name:'Lobster Thermidor',desc:'Whole lobster, classic thermidor sauce, pommes duchesse',price:'EGP 890',badge:'New',badgeClass:'badge-new'},
+  ],
+  Desserts:[
+    {name:'Dark Chocolate Fondant',desc:'Warm 72% cacao fondant, sea salt, vanilla ice cream',price:'EGP 145',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Crème Brûlée',desc:'Classic vanilla crème brûlée, fresh berries',price:'EGP 120',badge:'',badgeClass:''},
+    {name:'Honey Panna Cotta',desc:'Sidr honey panna cotta, poached pear, candied walnuts',price:'EGP 135',badge:'New',badgeClass:'badge-new'},
+    {name:'Cheese Selection',desc:'Selection of 4 aged cheeses, quince paste, crackers',price:'EGP 195',badge:'',badgeClass:''},
+    {name:'Tarte Tatin',desc:'Caramelised apple tart, Calvados crème anglaise',price:'EGP 140',badge:'',badgeClass:''},
+    {name:'Petit Fours',desc:'Assorted handmade chocolates and mignardises',price:'EGP 95',badge:'',badgeClass:''},
+  ],
+  Drinks:[
+    {name:'Signature Old Fashioned',desc:'Aged bourbon, demerara, barrel-smoked bitters, orange',price:'EGP 165',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Sparkling Rosé',desc:'Provençal rosé, champagne bubbles, fresh raspberry',price:'EGP 145',badge:'New',badgeClass:'badge-new'},
+    {name:'Smoked Negroni',desc:'Campari, sweet vermouth, gin, smoked orange peel',price:'EGP 155',badge:'Signature',badgeClass:'badge-sig'},
+    {name:'Virgin Ember Cooler',desc:'Grilled pineapple juice, ginger, mint, sparkling water',price:'EGP 85',badge:'',badgeClass:''},
+    {name:'Arabic Coffee Selection',desc:'Ethiopian, Brazilian, or Colombian pour-over',price:'EGP 75',badge:'',badgeClass:''},
+    {name:'Herbal Digestif',desc:'House blend of fresh herbs, honey, warm water',price:'EGP 65',badge:'',badgeClass:''},
+  ],
+};
+
+let activeTab = 'Starters';
+function renderMenu(cat){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  menuData[cat].forEach((item,i) => {
+    const card = document.createElement('div');
+    card.className = 'menu-card fade-up';
+    card.style.transitionDelay = (i%3*0.1) + 's';
+    card.innerHTML = `
+      <div class="menu-card-tag">${cat}</div>
+      <div class="menu-card-name">${item.name}</div>
+      <div class="menu-card-desc">${item.desc}</div>
+      <div class="menu-card-footer">
+        <div class="menu-price">${item.price}</div>
+        ${item.badge ? `<span class="menu-badge ${item.badgeClass}">${item.badge}</span>` : ''}
+      </div>`;
+    grid.appendChild(card);
+    setTimeout(() => { card.classList.add('visible'); }, i * 80 + 50);
+  });
+}
+
+function setTab(el){
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderMenu(el.textContent.trim());
+}
+
+renderMenu('Starters');
+
+function handleReservation(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.res-submit');
+  btn.textContent = '✓ Reservation Confirmed!';
+  btn.style.background = '#22c55e';
+  setTimeout(() => { btn.textContent = 'Confirm Reservation'; btn.style.background = ''; }, 4000);
+}
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

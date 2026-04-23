@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopDash — E-Commerce Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080a;--sidebar:#0c0d10;--card:#111318;--border:#1c1e24;
+  --accent:#f97316;--accent2:#fbbf24;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;
+  --text:#f0f0f0;--muted:#555;--muted2:#888;
+  --font:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;display:flex}
+
+/* SIDEBAR */
+.sidebar{width:240px;min-height:100vh;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:10}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem}
+.logo-text{font-weight:800;font-size:1rem;letter-spacing:-0.02em}
+.logo-text span{color:var(--accent)}
+.sidebar-nav{padding:16px 12px;flex:1}
+.nav-section{margin-bottom:24px}
+.nav-section-label{font-family:var(--mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;padding:0 12px;margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:all 0.2s;color:var(--muted2);font-size:0.85rem;font-weight:600;margin-bottom:2px}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.active{background:rgba(249,115,22,0.1);color:var(--accent)}
+.nav-item .icon{font-size:1rem;width:20px;text-align:center}
+.sidebar-bottom{padding:16px 12px;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;background:var(--card);cursor:pointer}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:#000}
+.user-info{flex:1}
+.user-name{font-size:0.8rem;font-weight:700}
+.user-role{font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+
+/* MAIN */
+.main{margin-left:240px;flex:1;min-height:100vh}
+.topbar{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:rgba(7,8,10,0.9);backdrop-filter:blur(12px);z-index:5}
+.topbar-left{display:flex;flex-direction:column}
+.topbar-title{font-size:1.1rem;font-weight:800;letter-spacing:-0.02em}
+.topbar-sub{font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-btn{padding:8px 16px;border-radius:6px;font-family:var(--font);font-size:0.75rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;letter-spacing:0.02em}
+.btn-ghost{background:var(--card);color:var(--muted2);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted)}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:#fb923c;transform:translateY(-1px)}
+.notif{position:relative}
+.notif-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg)}
+
+/* CONTENT */
+.content{padding:32px}
+
+/* STATS CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;transition:all 0.3s;animation:fadeUp 0.5s ease forwards;opacity:0}
+.stat-card:hover{border-color:rgba(249,115,22,0.2);transform:translateY(-2px)}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;filter:blur(30px);opacity:0.15}
+.stat-card.orange::before{background:var(--accent)}
+.stat-card.green::before{background:var(--green)}
+.stat-card.blue::before{background:var(--blue)}
+.stat-card.yellow::before{background:var(--accent2)}
+.stat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.stat-icon.orange{background:rgba(249,115,22,0.15);color:var(--accent)}
+.stat-icon.green{background:rgba(34,197,94,0.15);color:var(--green)}
+.stat-icon.blue{background:rgba(59,130,246,0.15);color:var(--blue)}
+.stat-icon.yellow{background:rgba(251,191,36,0.15);color:var(--accent2)}
+.stat-badge{font-family:var(--mono);font-size:0.65rem;padding:3px 8px;border-radius:20px;display:flex;align-items:center;gap:4px}
+.badge-up{background:rgba(34,197,94,0.1);color:var(--green)}
+.badge-down{background:rgba(239,68,68,0.1);color:var(--red)}
+.stat-value{font-size:1.8rem;font-weight:800;letter-spacing:-0.04em;margin-bottom:4px}
+.stat-label{font-family:var(--mono);font-size:0.7rem;color:var(--muted)}
+
+/* MINI CHART */
+.mini-chart{height:40px;display:flex;align-items:flex-end;gap:3px;margin-top:16px}
+.bar{flex:1;border-radius:3px 3px 0 0;transition:height 0.8s cubic-bezier(.4,0,.2,1);opacity:0.6}
+.bar:hover{opacity:1}
+.bar.orange{background:var(--accent)}
+.bar.green{background:var(--green)}
+.bar.blue{background:var(--blue)}
+.bar.yellow{background:var(--accent2)}
+
+/* GRID */
+.content-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+
+/* CHART CARD */
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;animation:fadeUp 0.6s 0.2s ease forwards;opacity:0}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.card-title{font-size:0.95rem;font-weight:700}
+.card-sub{font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:8px;border:1px solid var(--border)}
+.tab{padding:6px 12px;border-radius:6px;font-size:0.7rem;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--muted);font-family:var(--mono)}
+.tab.active{background:var(--card);color:var(--text)}
+
+/* SVG CHART */
+.svg-wrap{position:relative;overflow:hidden}
+.svg-wrap svg{width:100%;display:block}
+
+/* PRODUCTS TABLE */
+.table-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;animation:fadeUp 0.6s 0.3s ease forwards;opacity:0}
+.table{width:100%;border-collapse:collapse}
+.table th{font-family:var(--mono);font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;padding:0 0 12px;text-align:left;border-bottom:1px solid var(--border)}
+.table td{padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.8rem;vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.product-name{font-weight:700;margin-bottom:2px}
+.product-cat{font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+.status-pill{font-family:var(--mono);font-size:0.6rem;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em}
+.pill-green{background:rgba(34,197,94,0.1);color:var(--green)}
+.pill-orange{background:rgba(249,115,22,0.1);color:var(--accent)}
+.pill-red{background:rgba(239,68,68,0.1);color:var(--red)}
+
+/* ORDERS + TRAFFIC */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.orders-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;animation:fadeUp 0.6s 0.4s ease forwards;opacity:0}
+.order-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+.order-item:last-child{border-bottom:none;padding-bottom:0}
+.order-avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;flex-shrink:0}
+.order-details{flex:1}
+.order-name{font-size:0.82rem;font-weight:700;margin-bottom:2px}
+.order-id{font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+.order-amount{font-weight:700;font-size:0.85rem;color:var(--accent)}
+.order-time{font-family:var(--mono);font-size:0.6rem;color:var(--muted);margin-top:2px}
+
+/* TRAFFIC */
+.traffic-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;animation:fadeUp 0.6s 0.5s ease forwards;opacity:0}
+.donut-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0;position:relative}
+.donut-center{position:absolute;text-align:center}
+.donut-num{font-size:1.6rem;font-weight:800;letter-spacing:-0.04em}
+.donut-label{font-family:var(--mono);font-size:0.65rem;color:var(--muted)}
+.traffic-legend{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.legend-item{display:flex;align-items:center;gap:10px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-text{flex:1;font-size:0.78rem;font-weight:600}
+.legend-pct{font-family:var(--mono);font-size:0.75rem;color:var(--muted)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.stats-row{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.bottom-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🛒</div>
+    <div class="logo-text">Shop<span>Dash</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active"><span class="icon">📊</span> Dashboard</div>
+      <div class="nav-item"><span class="icon">📦</span> Products</div>
+      <div class="nav-item"><span class="icon">🛍️</span> Orders</div>
+      <div class="nav-item"><span class="icon">👥</span> Customers</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Analytics</div>
+      <div class="nav-item"><span class="icon">📈</span> Reports</div>
+      <div class="nav-item"><span class="icon">💰</span> Revenue</div>
+      <div class="nav-item"><span class="icon">🌍</span> Traffic</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Settings</div>
+      <div class="nav-item"><span class="icon">⚙️</span> Settings</div>
+      <div class="nav-item"><span class="icon">🔔</span> Notifications</div>
+    </div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="user-avatar">M</div>
+      <div class="user-info">
+        <div class="user-name">Mohammed Hosam</div>
+        <div class="user-role">Admin</div>
+      </div>
+      <span style="color:var(--muted);font-size:0.8rem">⚙️</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Dashboard Overview</div>
+      <div class="topbar-sub">Thursday, April 11, 2026</div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn btn-ghost notif">🔔<span class="notif-dot"></span></button>
+      <button class="topbar-btn btn-ghost">📤 Export</button>
+      <button class="topbar-btn btn-primary">+ Add Product</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card orange" style="animation-delay:0s">
+        <div class="stat-top">
+          <div class="stat-icon orange">💰</div>
+          <div class="stat-badge badge-up">▲ 12.5%</div>
+        </div>
+        <div class="stat-value">$84,250</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="mini-chart" id="chart1"></div>
+      </div>
+      <div class="stat-card green" style="animation-delay:0.1s">
+        <div class="stat-top">
+          <div class="stat-icon green">🛍️</div>
+          <div class="stat-badge badge-up">▲ 8.2%</div>
+        </div>
+        <div class="stat-value">1,284</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="mini-chart" id="chart2"></div>
+      </div>
+      <div class="stat-card blue" style="animation-delay:0.2s">
+        <div class="stat-top">
+          <div class="stat-icon blue">👥</div>
+          <div class="stat-badge badge-up">▲ 5.1%</div>
+        </div>
+        <div class="stat-value">9,620</div>
+        <div class="stat-label">Customers</div>
+        <div class="mini-chart" id="chart3"></div>
+      </div>
+      <div class="stat-card yellow" style="animation-delay:0.3s">
+        <div class="stat-top">
+          <div class="stat-icon yellow">📦</div>
+          <div class="stat-badge badge-down">▼ 2.3%</div>
+        </div>
+        <div class="stat-value">342</div>
+        <div class="stat-label">Products</div>
+        <div class="mini-chart" id="chart4"></div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="content-grid">
+      <!-- LINE CHART -->
+      <div class="chart-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue Overview</div>
+            <div class="card-sub">Monthly performance</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active">Monthly</div>
+            <div class="tab">Weekly</div>
+            <div class="tab">Daily</div>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg" id="lineChart">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f97316" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="40" x2="600" y2="40" stroke="#1c1e24" stroke-width="1"/>
+            <line x1="0" y1="80" x2="600" y2="80" stroke="#1c1e24" stroke-width="1"/>
+            <line x1="0" y1="120" x2="600" y2="120" stroke="#1c1e24" stroke-width="1"/>
+            <line x1="0" y1="160" x2="600" y2="160" stroke="#1c1e24" stroke-width="1"/>
+            <!-- Labels -->
+            <text x="0" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Jan</text>
+            <text x="90" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Feb</text>
+            <text x="180" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Mar</text>
+            <text x="270" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Apr</text>
+            <text x="360" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">May</text>
+            <text x="450" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Jun</text>
+            <text x="540" y="196" fill="#555" font-size="11" font-family="JetBrains Mono">Jul</text>
+            <!-- Area -->
+            <path d="M0,140 C30,120 60,100 100,80 C140,60 160,90 200,70 C240,50 260,30 300,40 C340,50 360,20 400,30 C440,40 480,50 540,20 L540,180 L0,180 Z" fill="url(#lineGrad)"/>
+            <!-- Line -->
+            <path d="M0,140 C30,120 60,100 100,80 C140,60 160,90 200,70 C240,50 260,30 300,40 C340,50 360,20 400,30 C440,40 480,50 540,20" stroke="#f97316" stroke-width="2.5" fill="none" stroke-linecap="round" id="mainLine"/>
+            <!-- Dots -->
+            <circle cx="100" cy="80" r="4" fill="#f97316"/>
+            <circle cx="200" cy="70" r="4" fill="#f97316"/>
+            <circle cx="300" cy="40" r="4" fill="#f97316"/>
+            <circle cx="400" cy="30" r="4" fill="#f97316"/>
+            <circle cx="540" cy="20" r="5" fill="#f97316" stroke="#07080a" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="table-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Top Products</div>
+            <div class="card-sub">By sales this month</div>
+          </div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Sales</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="product-name">Air Max Pro</div><div class="product-cat">Footwear</div></td>
+              <td style="font-family:var(--mono);font-size:0.8rem">$12,400</td>
+              <td><span class="status-pill pill-green">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="product-name">Slim Jacket</div><div class="product-cat">Clothing</div></td>
+              <td style="font-family:var(--mono);font-size:0.8rem">$9,800</td>
+              <td><span class="status-pill pill-green">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="product-name">Smart Watch X</div><div class="product-cat">Electronics</div></td>
+              <td style="font-family:var(--mono);font-size:0.8rem">$8,300</td>
+              <td><span class="status-pill pill-orange">Low Stock</span></td>
+            </tr>
+            <tr>
+              <td><div class="product-name">Canvas Bag</div><div class="product-cat">Accessories</div></td>
+              <td style="font-family:var(--mono);font-size:0.8rem">$5,100</td>
+              <td><span class="status-pill pill-red">Out of Stock</span></td>
+            </tr>
+            <tr>
+              <td><div class="product-name">Wireless Buds</div><div class="product-cat">Electronics</div></td>
+              <td style="font-family:var(--mono);font-size:0.8rem">$4,700</td>
+              <td><span class="status-pill pill-green">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="bottom-grid">
+      <!-- RECENT ORDERS -->
+      <div class="orders-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Orders</div>
+            <div class="card-sub">Last 24 hours</div>
+          </div>
+          <button class="topbar-btn btn-ghost" style="font-size:0.7rem;padding:6px 12px">View All</button>
+        </div>
+        <div class="order-item">
+          <div class="order-avatar" style="background:rgba(249,115,22,0.15);color:var(--accent)">AK</div>
+          <div class="order-details">
+            <div class="order-name">Ahmed Karim</div>
+            <div class="order-id">#ORD-2841 · Air Max Pro × 2</div>
+          </div>
+          <div style="text-align:right">
+            <div class="order-amount">$248</div>
+            <div class="order-time">2 min ago</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-avatar" style="background:rgba(59,130,246,0.15);color:var(--blue)">SR</div>
+          <div class="order-details">
+            <div class="order-name">Sara Rami</div>
+            <div class="order-id">#ORD-2840 · Smart Watch X × 1</div>
+          </div>
+          <div style="text-align:right">
+            <div class="order-amount">$199</div>
+            <div class="order-time">18 min ago</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-avatar" style="background:rgba(34,197,94,0.15);color:var(--green)">MH</div>
+          <div class="order-details">
+            <div class="order-name">Mohamed Hassan</div>
+            <div class="order-id">#ORD-2839 · Slim Jacket × 1</div>
+          </div>
+          <div style="text-align:right">
+            <div class="order-amount">$89</div>
+            <div class="order-time">45 min ago</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-avatar" style="background:rgba(251,191,36,0.15);color:var(--accent2)">LA</div>
+          <div class="order-details">
+            <div class="order-name">Layla Ahmed</div>
+            <div class="order-id">#ORD-2838 · Canvas Bag × 3</div>
+          </div>
+          <div style="text-align:right">
+            <div class="order-amount">$127</div>
+            <div class="order-time">1 hr ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAFFIC DONUT -->
+      <div class="traffic-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Traffic Sources</div>
+            <div class="card-sub">This month</div>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#1c1e24" stroke-width="20"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#f97316" stroke-width="20" stroke-dasharray="226 150" stroke-dashoffset="-30" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="113 263" stroke-dashoffset="-256" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#22c55e" stroke-width="20" stroke-dasharray="75 301" stroke-dashoffset="-369" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#fbbf24" stroke-width="20" stroke-dasharray="50 326" stroke-dashoffset="-444" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-num">24k</div>
+            <div class="donut-label">visitors</div>
+          </div>
+        </div>
+        <div class="traffic-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--accent)"></div>
+            <div class="legend-text">Organic Search</div>
+            <div class="legend-pct">42%</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--blue)"></div>
+            <div class="legend-text">Social Media</div>
+            <div class="legend-pct">28%</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--green)"></div>
+            <div class="legend-text">Direct</div>
+            <div class="legend-pct">18%</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--accent2)"></div>
+            <div class="legend-text">Referral</div>
+            <div class="legend-pct">12%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Mini charts
+const configs = [
+  {id:'chart1',color:'orange',data:[30,50,40,70,60,80,90,75,95]},
+  {id:'chart2',color:'green',data:[60,40,70,50,80,65,75,85,70]},
+  {id:'chart3',color:'blue',data:[40,60,50,75,65,55,80,70,90]},
+  {id:'chart4',color:'yellow',data:[80,70,60,75,50,65,55,45,60]},
+];
+configs.forEach(cfg => {
+  const wrap = document.getElementById(cfg.id);
+  if(!wrap) return;
+  const max = Math.max(...cfg.data);
+  cfg.data.forEach((v,i) => {
+    const bar = document.createElement('div');
+    bar.className = `bar ${cfg.color}`;
+    bar.style.height = '0px';
+    bar.style.transition = `height 0.8s cubic-bezier(.4,0,.2,1) ${i*0.06}s`;
+    wrap.appendChild(bar);
+    setTimeout(() => { bar.style.height = (v/max*36) + 'px'; }, 300);
+  });
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    this.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Nav items
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Studio — Creative Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f0e8;--dark:#0a0a08;--cream:#faf7f0;
+  --accent:#d4390f;--gold:#c9a84c;
+  --text:#1a1a16;--muted:#8a8570;
+  --font:'Playfair Display',serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:multiply}
+.nav-logo{font-family:var(--font);font-size:1.3rem;font-weight:700;color:var(--dark);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.02em;transition:color 0.3s}
+.nav-links a:hover{color:var(--dark)}
+.nav-cta{padding:10px 24px;background:var(--dark);color:white;border:none;border-radius:100px;font-family:var(--sans);font-size:0.8rem;font-weight:500;cursor:pointer;transition:all 0.3s}
+.nav-cta:hover{background:var(--accent);transform:translateY(-2px)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 60px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-img{width:100%;height:100%;object-fit:cover;filter:sepia(0.3) brightness(0.95)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, transparent 20%, rgba(245,240,232,0.6) 60%, var(--bg) 100%)}
+
+/* Marquee */
+.marquee-wrap{overflow:hidden;border-top:1px solid rgba(10,10,8,0.15);border-bottom:1px solid rgba(10,10,8,0.15);padding:16px 0;margin-bottom:60px;position:relative;z-index:2;background:rgba(245,240,232,0.6);backdrop-filter:blur(8px)}
+.marquee{display:flex;gap:0;animation:marquee 18s linear infinite;white-space:nowrap}
+.marquee-item{font-family:var(--font);font-size:1.2rem;font-style:italic;color:var(--muted);padding:0 40px;display:flex;align-items:center;gap:20px}
+.marquee-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:flex-end;gap:40px}
+.hero-title{font-family:var(--font);font-size:clamp(3.5rem, 8vw, 7rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-right{text-align:right;max-width:280px}
+.hero-desc{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:24px;font-weight:300}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;background:var(--dark);color:white;border-radius:100px;font-size:0.85rem;font-weight:500;text-decoration:none;transition:all 0.3s}
+.hero-cta:hover{background:var(--accent);transform:translateX(4px)}
+.arrow-circle{width:32px;height:32px;border:1px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;transition:transform 0.3s}
+.hero-cta:hover .arrow-circle{transform:rotate(45deg)}
+
+/* ABOUT */
+#about{background:var(--dark);color:white;padding:120px 60px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.about-tag{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-family:var(--sans)}
+.about-title{font-family:var(--font);font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-0.03em;margin-bottom:32px}
+.about-title em{font-style:italic;color:var(--gold)}
+.about-text{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:40px;font-weight:300}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-stat{}
+.about-stat-num{font-family:var(--font);font-size:2.5rem;font-weight:700;color:var(--gold);letter-spacing:-0.04em;line-height:1}
+.about-stat-label{font-size:0.75rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+.about-visual{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#1a1a16}
+.about-visual-inner{width:100%;height:100%;background:linear-gradient(135deg,#1a1a16,#2a2a20);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:4rem;font-style:italic;color:rgba(201,168,76,0.3)}
+.about-visual-badge{position:absolute;bottom:24px;right:24px;background:var(--gold);color:#000;padding:16px 20px;border-radius:4px;font-size:0.75rem;font-weight:500;letter-spacing:0.05em;text-align:center}
+.about-visual-badge strong{display:block;font-family:var(--font);font-size:1.6rem;font-weight:700;letter-spacing:-0.04em;line-height:1}
+
+/* WORK */
+#work{padding:120px 60px;background:var(--bg)}
+.work-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;max-width:1200px;margin-left:auto;margin-right:auto}
+.work-title{font-family:var(--font);font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-0.04em;line-height:1.05}
+.work-title em{font-style:italic;color:var(--accent)}
+.view-all{display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:500;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.view-all:hover{color:var(--dark)}
+
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1200px;margin:0 auto}
+.work-card{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--dark);cursor:pointer}
+.work-card:first-child{grid-row:span 2;aspect-ratio:auto}
+.work-card-bg{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.work-card:hover .work-card-bg{transform:scale(1.05)}
+.work-card-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(10,10,8,0.85) 0%, transparent 50%);opacity:0;transition:opacity 0.4s}
+.work-card:hover .work-card-overlay{opacity:1}
+.work-card-info{position:absolute;bottom:0;left:0;right:0;padding:32px;transform:translateY(20px);opacity:0;transition:all 0.4s}
+.work-card:hover .work-card-info{transform:translateY(0);opacity:1}
+.work-card-cat{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.work-card-title{font-family:var(--font);font-size:1.5rem;font-weight:700;color:white;letter-spacing:-0.02em}
+
+/* Colored placeholder blocks */
+.work-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-style:italic;font-size:2rem;color:rgba(255,255,255,0.1)}
+.wp1{background:linear-gradient(135deg,#1a1208,#3d2a10)}
+.wp2{background:linear-gradient(135deg,#0a1520,#1a3040)}
+.wp3{background:linear-gradient(135deg,#0a1408,#1a2c10)}
+.wp4{background:linear-gradient(135deg,#1a0a14,#3d1028)}
+
+/* SERVICES */
+#services{background:var(--cream);padding:120px 60px}
+.services-inner{max-width:1200px;margin:0 auto}
+.services-header{text-align:center;margin-bottom:80px}
+.services-tag{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.services-title{font-family:var(--font);font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-0.04em;line-height:1.05}
+.services-title em{font-style:italic}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.service-card{padding:48px 40px;background:white;border:1px solid rgba(10,10,8,0.08);transition:all 0.3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transition:transform 0.4s}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(10,10,8,0.08)}
+.service-num{font-family:var(--font);font-size:3rem;font-weight:900;color:rgba(10,10,8,0.06);line-height:1;margin-bottom:24px;letter-spacing:-0.04em}
+.service-title{font-family:var(--font);font-size:1.3rem;font-weight:700;margin-bottom:16px;letter-spacing:-0.02em}
+.service-desc{font-size:0.85rem;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* TESTIMONIAL */
+#testimonial{background:var(--accent);padding:100px 60px;text-align:center}
+.testimonial-quote{font-family:var(--font);font-size:clamp(1.5rem,3.5vw,2.8rem);font-weight:700;font-style:italic;color:white;line-height:1.3;max-width:900px;margin:0 auto 40px;letter-spacing:-0.02em}
+.testimonial-author{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.testimonial-author strong{color:white;display:block;margin-bottom:4px;font-family:var(--font);font-style:italic;font-size:1.1rem;letter-spacing:-0.02em;text-transform:none}
+
+/* CONTACT */
+#contact{background:var(--dark);padding:120px 60px;text-align:center}
+.contact-label{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.contact-title{font-family:var(--font);font-size:clamp(3rem,7vw,6rem);font-weight:900;color:white;letter-spacing:-0.04em;line-height:0.95;margin-bottom:48px}
+.contact-title em{font-style:italic;color:var(--gold)}
+.contact-form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-input{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:16px 20px;color:white;font-family:var(--sans);font-size:0.9rem;transition:all 0.3s;outline:none;width:100%}
+.form-input::placeholder{color:rgba(255,255,255,0.25)}
+.form-input:focus{border-color:var(--gold);background:rgba(255,255,255,0.07)}
+textarea.form-input{resize:none;min-height:120px}
+.form-submit{padding:16px 40px;background:var(--gold);color:#000;border:none;border-radius:100px;font-family:var(--sans);font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.3s;align-self:center;margin-top:8px}
+.form-submit:hover{background:#d4b055;transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.3)}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,0.08);padding:32px 60px;background:var(--dark);display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+.footer-socials{display:flex;gap:24px}
+.footer-socials a{font-size:0.8rem;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.3s}
+.footer-socials a:hover{color:var(--gold)}
+
+/* ANIMATIONS */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(.25,.8,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  #hero,#about,#work,#services,#contact,footer{padding-left:24px;padding-right:24px}
+  .about-grid,.work-grid{grid-template-columns:1fr}
+  .work-card:first-child{grid-row:auto}
+  .hero-content{grid-template-columns:1fr}
+  .hero-right{text-align:left;max-width:100%}
+  .services-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .work-header{flex-direction:column;gap:24px;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lumina Studio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Start a Project</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#f5f0e8 0%,#e8dfc8 40%,#d4c8a0 100%)"></div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Floating shapes -->
+  <div style="position:absolute;top:20%;right:15%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(212,57,15,0.12),transparent 70%);z-index:1;animation:pulse 4s ease-in-out infinite"></div>
+  <div style="position:absolute;top:40%;left:5%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 70%);z-index:1;animation:pulse 5s 1s ease-in-out infinite"></div>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="marquee-item">Brand Identity<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Web Design<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Motion Graphics<span class="marquee-dot"></span></span>
+      <span class="marquee-item">UI/UX Design<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Photography<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Brand Identity<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Web Design<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Motion Graphics<span class="marquee-dot"></span></span>
+      <span class="marquee-item">UI/UX Design<span class="marquee-dot"></span></span>
+      <span class="marquee-item">Photography<span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      We craft<br>
+      <em>bold</em> digital<br>
+      experiences
+    </h1>
+    <div class="hero-right">
+      <p class="hero-desc">A boutique creative studio obsessed with design, storytelling, and turning brand visions into unforgettable digital realities.</p>
+      <a href="#work" class="hero-cta">Explore Our Work <div class="arrow-circle">↗</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="about-tag">Our Story</div>
+      <h2 class="about-title">Design is our<br><em>obsession</em></h2>
+      <p class="about-text">We believe every brand has a story worth telling beautifully. Since 2020, we've helped startups and established companies transform their visual identity into powerful narratives that resonate, convert, and endure.</p>
+      <div class="about-stats">
+        <div class="about-stat"><div class="about-stat-num">120+</div><div class="about-stat-label">Projects Done</div></div>
+        <div class="about-stat"><div class="about-stat-num">48</div><div class="about-stat-label">Happy Clients</div></div>
+        <div class="about-stat"><div class="about-stat-num">5</div><div class="about-stat-label">Design Awards</div></div>
+        <div class="about-stat"><div class="about-stat-num">4yr</div><div class="about-stat-label">In Business</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">L</div>
+      <div class="about-visual-badge"><strong>2020</strong>Est. Cairo, Egypt</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header reveal">
+    <h2 class="work-title">Selected<br><em>Work</em></h2>
+    <a href="#" class="view-all">View All Projects →</a>
+  </div>
+  <div class="work-grid">
+    <div class="work-card reveal">
+      <div class="work-placeholder wp1">Branding</div>
+      <div class="work-card-overlay"></div>
+      <div class="work-card-info">
+        <div class="work-card-cat">Branding · Identity</div>
+        <div class="work-card-title">Amber Spirits — Full Brand Identity</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-placeholder wp2">Web</div>
+      <div class="work-card-overlay"></div>
+      <div class="work-card-info">
+        <div class="work-card-cat">Web Design · Development</div>
+        <div class="work-card-title">Nova Bank — Digital Platform</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-placeholder wp3">Motion</div>
+      <div class="work-card-overlay"></div>
+      <div class="work-card-info">
+        <div class="work-card-cat">Motion · Video</div>
+        <div class="work-card-title">Verdant — Brand Film</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-placeholder wp4">UI/UX</div>
+      <div class="work-card-overlay"></div>
+      <div class="work-card-info">
+        <div class="work-card-cat">UI/UX · App Design</div>
+        <div class="work-card-title">Pulse Health — Mobile App</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div class="services-tag">What We Do</div>
+      <h2 class="services-title">Our <em>Services</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-title">Brand Identity</div>
+        <div class="service-desc">Logos, visual systems, typography, and color — we build brand identities that feel authentic and stand the test of time.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-title">Web Design & Dev</div>
+        <div class="service-desc">From wireframes to live sites — beautifully designed, fast-loading, and conversion-focused web experiences.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-title">Motion & Video</div>
+        <div class="service-desc">Brand films, motion graphics, and animated content that tells your story in ways static design simply cannot.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <blockquote class="testimonial-quote reveal">"Working with Lumina completely transformed how people perceive our brand. The results were beyond what we imagined."</blockquote>
+  <div class="testimonial-author reveal"><strong>Nadia El-Sayed</strong>CEO, Nova Bank</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-label">Get In Touch</div>
+  <h2 class="contact-title reveal">Let's create<br>something <em>great</em></h2>
+  <form class="contact-form reveal" onsubmit="return false">
+    <div class="form-row">
+      <input class="form-input" type="text" placeholder="Your Name">
+      <input class="form-input" type="email" placeholder="Email Address">
+    </div>
+    <input class="form-input" type="text" placeholder="Project Type">
+    <textarea class="form-input" placeholder="Tell us about your project..."></textarea>
+    <button class="form-submit">Send Message ↗</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Lumina Studio. All rights reserved.</p>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Behance</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Dribbble</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Pulse animation
+const style = document.createElement('style');
+style.textContent = '@keyframes pulse{0%,100%{transform:scale(1);opacity:0.7}50%{transform:scale(1.1);opacity:1}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>

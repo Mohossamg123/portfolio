@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Hosam — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- PROJECT VIEWER MODAL -->
+<div class="pv-overlay" id="pvOverlay">
+  <div class="pv-modal" id="pvModal">
+    <div class="pv-bar">
+      <div class="pv-dots">
+        <div class="pv-dot red"    onclick="closeProject()"></div>
+        <div class="pv-dot yellow"></div>
+        <div class="pv-dot green"></div>
+      </div>
+      <div class="pv-url">
+        <span class="pv-url-lock">🔒</span>
+        <span class="pv-url-text" id="pvUrl">mohammedhosam.dev/projects/dashboard</span>
+      </div>
+      <div class="pv-actions">
+        <div class="pv-action-btn" title="Refresh" onclick="reloadFrame()">↻</div>
+        <div class="pv-action-btn" title="Close"   onclick="closeProject()">✕</div>
+      </div>
+    </div>
+    <div class="pv-tabs">
+      <div class="pv-tab">
+        <span class="pv-tab-favicon" id="pvFavicon">📊</span>
+        <span id="pvTabTitle">E-Commerce Dashboard</span>
+        <span class="pv-tab-close" onclick="closeProject()">✕</span>
+      </div>
+    </div>
+    <div class="pv-iframe-wrap">
+      <div class="pv-loading" id="pvLoading">
+        <div class="pv-spinner"></div>
+        <div class="pv-loading-text">Loading project...</div>
+      </div>
+      <iframe class="pv-iframe" id="pvFrame" src="" title="Project Preview"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">mohammedhosam.dev</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for work</div>
+    <h1 class="hero-name">
+      Frontend<br>
+      <span>Developer</span>
+    </h1>
+    <p class="hero-desc">
+      I craft fast, beautiful, and interactive web experiences — from pixel-perfect layouts to smooth React applications.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-outline">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-inner">
+      <strong>3+</strong>
+      Years of<br>Experience<br>in Frontend
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I know</div>
+  <h2 class="section-title">My Tech<br>Stack</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card" data-delay="0">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-level">Expert</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 95%"></div></div>
+    </div>
+    <div class="skill-card" data-delay="1">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-level">Expert</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 92%"></div></div>
+    </div>
+    <div class="skill-card" data-delay="2">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-level">Advanced</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 88%"></div></div>
+    </div>
+    <div class="skill-card" data-delay="3">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React</div>
+      <div class="skill-level">Advanced</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 82%"></div></div>
+    </div>
+    <div class="skill-card" data-delay="4">
+      <div class="skill-icon">🅱️</div>
+      <div class="skill-name">Bootstrap</div>
+      <div class="skill-level">Expert</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 90%"></div></div>
+    </div>
+    <div class="skill-card" data-delay="5">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-name">Git & Tools</div>
+      <div class="skill-level">Proficient</div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct: 75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Selected<br>Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured" data-delay="0">
+      <div>
+        <div class="project-num">01 — Featured</div>
+        <h3 class="project-title">E-Commerce Dashboard</h3>
+        <p class="project-desc">A fully responsive admin dashboard for an online store. Real-time stats, product management, and order tracking — built with React and custom CSS.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Charts</span>
+        </div>
+        <a class="project-link" onclick="openProject('projects/dashboard.html','E-Commerce Dashboard','📊','mohammedhosam.dev/projects/dashboard')">View Project <span class="arrow">↗</span></a>
+      </div>
+      <div class="project-visual" onclick="openProject('projects/dashboard.html','E-Commerce Dashboard','📊','mohammedhosam.dev/projects/dashboard')" style="cursor:pointer">
+        <div class="visual-code">
+          <div><span class="kw">import</span> <span class="fn">React</span>, { <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">'react'</span></div>
+          <br>
+          <div><span class="cm">// Dashboard Component</span></div>
+          <div><span class="kw">const</span> <span class="fn">Dashboard</span> = () => {</div>
+          <div>&nbsp;&nbsp;<span class="kw">const</span> [data, setData] = <span class="fn">useState</span>([])</div>
+          <br>
+          <div>&nbsp;&nbsp;<span class="kw">return</span> (</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="fn">div</span> className=<span class="str">"dashboard"</span>&gt;</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="fn">Stats</span> data={data} /&gt;</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="fn">Chart</span> type=<span class="str">"line"</span> /&gt;</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="fn">div</span>&gt;</div>
+          <div>&nbsp;&nbsp;)</div>
+          <div>}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card" data-delay="1">
+      <div class="project-num">02</div>
+      <h3 class="project-title">Portfolio Landing Page</h3>
+      <p class="project-desc">A creative agency landing page with scroll animations, parallax effects, and a dark, editorial aesthetic.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+      <a class="project-link" onclick="openProject('projects/agency.html','Lumina Studio — Agency','🎨','mohammedhosam.dev/projects/agency')">View Project <span class="arrow">↗</span></a>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card" data-delay="2">
+      <div class="project-num">03</div>
+      <h3 class="project-title">Restaurant Website</h3>
+      <p class="project-desc">A modern restaurant site built with Bootstrap. Mobile-first design, reservation form, and interactive menu gallery.</p>
+      <div class="project-tags">
+        <span class="tag">Bootstrap</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+      <a class="project-link" onclick="openProject('projects/restaurant.html','Ember & Salt — Restaurant','🍽️','mohammedhosam.dev/projects/restaurant')">View Project <span class="arrow">↗</span></a>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card" data-delay="3">
+      <div class="project-num">04</div>
+      <h3 class="project-title">Task Manager App</h3>
+      <p class="project-desc">A React SPA for managing tasks with drag-and-drop, filters, local storage persistence, and smooth animations.</p>
+      <div class="project-tags">
+        <span class="tag">React</span>
+        <span class="tag">Hooks</span>
+        <span class="tag">CSS Modules</span>
+      </div>
+      <a class="project-link" onclick="openProject('projects/taskmanager.html','Taskly — Task Manager','✅','mohammedhosam.dev/projects/taskmanager')">View Project <span class="arrow">↗</span></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I am</div>
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Mohammed Hosam</strong>, a frontend developer passionate about turning ideas into polished digital experiences. I focus on clean code, thoughtful design, and performance.</p>
+      <p>My journey started with <strong>HTML & CSS</strong>, grew through mastering <strong>JavaScript</strong>, and now I build scalable interfaces with <strong>React</strong>. I love working where design meets engineering.</p>
+      <p>When I'm not writing code, I'm exploring new design trends, experimenting with animations, and keeping up with the ever-evolving frontend ecosystem.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years coding</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Projects built</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Passion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content: center;">Get in touch</div>
+  <h2 class="contact-big">Let's Build<br><span>Something</span></h2>
+  <p class="contact-sub">Have a project in mind? I'd love to hear about it.<br>Let's create something great together.</p>
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#bfd2dadbd0ffdac7ded2cfd3da91dcd0d2" class="btn btn-primary">✉ Send Email</a>
+    <a href="https://github.com" class="btn btn-outline">GitHub ↗</a>
+    <a href="https://linkedin.com" class="btn btn-outline">LinkedIn ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Mohammed Hosam</span> — Frontend Developer</p>
+  <p>Designed & Built with <span>♥</span></p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+
+  function animateTrail() {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.left = tx - 18 + 'px';
+    trail.style.top = ty - 18 + 'px';
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  document.querySelectorAll('a, button, [onclick]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      trail.style.transform = 'scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      trail.style.transform = 'scale(1)';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const delay = (entry.target.dataset.delay || 0) * 120;
+        setTimeout(() => { entry.target.classList.add('visible'); }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.skill-card, .project-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+
+  // ── PROJECT VIEWER ──────────────────────────────────────────
+  const pvOverlay = document.getElementById('pvOverlay');
+  const pvFrame   = document.getElementById('pvFrame');
+  const pvLoading = document.getElementById('pvLoading');
+  const pvUrl     = document.getElementById('pvUrl');
+  const pvTabTitle= document.getElementById('pvTabTitle');
+  const pvFavicon = document.getElementById('pvFavicon');
+
+  function openProject(file, title, favicon, url) {
+    pvTabTitle.textContent = title;
+    pvFavicon.textContent  = favicon;
+
+    pvLoading.classList.remove('hidden');
+    pvFrame.src = '';
+    pvOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Typing effect for URL bar
+    pvUrl.textContent = '';
+    let i = 0;
+    const typeUrl = setInterval(() => {
+      pvUrl.textContent += url[i];
+      i++;
+      if (i >= url.length) clearInterval(typeUrl);
+    }, 28);
+
+    // Load iframe
+    setTimeout(() => {
+      pvFrame.src = file;
+      pvFrame.onload = () => {
+        setTimeout(() => pvLoading.classList.add('hidden'), 300);
+      };
+    }, 350);
+  }
+
+  function closeProject() {
+    pvOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      pvFrame.src = '';
+      pvLoading.classList.remove('hidden');
+    }, 450);
+  }
+
+  function reloadFrame() {
+    pvLoading.classList.remove('hidden');
+    const src = pvFrame.src;
+    pvFrame.src = '';
+    setTimeout(() => {
+      pvFrame.src = src;
+      pvFrame.onload = () => setTimeout(() => pvLoading.classList.add('hidden'), 300);
+    }, 150);
+  }
+
+  // Close on overlay background click
+  pvOverlay.addEventListener('click', e => {
+    if (e.target === pvOverlay) closeProject();
+  });
+
+  // Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProject();
+  });
+</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
